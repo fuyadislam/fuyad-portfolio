@@ -1,55 +1,68 @@
-# HKM Fuyad Islam: Cyber Quest
+# Fuyad Islam | Portfolio
 
-A portfolio you play. A realistic 3D room that follows your real time (the clocks show your local time and the window shows day, dusk or night) with a MacBook, a second monitor, a lamp and more on a wooden desk. The camera flies in until the MacBook screen fills the view, the coding starts, and a Linux desktop opens with a small 16-bit adventure. Walk to a building and press A:
+My personal portfolio as an animated comic book, with a short 3D intro set over Dublin at night.
 
-| Building | What is inside |
+![Cover page of the portfolio](docs/cover.jpg)
+
+**Live site:** https://fuyadislam.github.io/fuyad-portfolio/
+
+## What it does
+
+- **Intro film.** A skippable 3D scene: a masked comic version of me walks across Dublin rooftops in the rain, swings over the Liffey past the Custom House and the Ha'penny Bridge, lands on the Spire and takes the mask off. Then the portfolio opens.
+- **Comic pages.** Five pages (Cover, Origin, Projects, Skills, Contact). Each one swings in in 3D over its own city background: sunset, blue rain, red rain, green rain and an upside-down skyline.
+- **The avatar.** My character swings in on a cable and lands on top of a panel, then stands or waves. Click it and it glitch-teleports somewhere else. Before landing, it checks that the spot is empty so it never covers text.
+- **Projects.** One clear slide per project: what it does, how it works, results, what it is built with, and links to the code.
+- **Sound.** All sound effects are made in the browser with the Web Audio API, with no audio files. There is also an optional beat, and you can mute everything from the top bar.
+
+![Intro film landing on the Spire](docs/intro.jpg)
+
+## Controls
+
+| Key or action | What happens |
 | --- | --- |
-| HOME | Trainer card and quest log |
-| DEX | Projects |
-| DOJO | Skills |
-| GYM | Certificates |
-| POST | Email, GitHub and LinkedIn |
+| Left and right arrows | Change page. On Projects they move between projects first. |
+| Scroll wheel or swipe | Change page |
+| Esc | Skip the intro |
+| Click the avatar | Teleport it to another panel |
+| Music and speaker buttons | Turn the beat and the sound effects on or off |
 
-The dock on the left jumps straight to any section. **ZOOM OUT** takes you back to the room, where you can switch the lamp on and off (click it or press **L**), play the mini synth (click the keys or press **A S D F G H J K**), sip the coffee, ring the phone and more. Click the MacBook or press Enter to sit back down.
+![Projects page](docs/projects.jpg)
 
-Works on phones and tablets in portrait and landscape: the camera adapts to the screen shape, the dock moves to the bottom in portrait, and the touch controls move to the sides in landscape. All sounds are soft, synthesised on the fly, and can be muted with the SOUND button.
+## Run it locally
 
-**Controls:** arrow keys or WASD to move, Enter, Space or Z for A, Esc, Backspace or X for B. On touch screens use the on-screen buttons.
+The site is plain HTML, CSS and JavaScript with no build step. Clone it and open `index.html` in a browser:
 
-## How this repo is organised
-
-```
-.
-├── index.html        # the finished site, one self-contained file (this is what gets hosted)
-├── source/           # the readable source files (not used by the website itself)
-│   ├── page.html
-│   ├── css/          # style.css, desktop.css
-│   ├── js/           # audio, terminal, room (3D), wall, game, main
-│   └── assets/avatar.png
-├── build.js          # optional: rebuilds index.html from source/ (node build.js)
-├── vercel.json
-├── .nojekyll
-├── .gitattributes
-├── .gitignore
-└── README.md
+```bash
+git clone https://github.com/fuyadislam/fuyad-portfolio.git
+cd fuyad-portfolio
+open index.html
 ```
 
-The only page the website uses is `index.html` in the root. It already contains all the CSS, JavaScript and the image, so it works even if nothing else is uploaded. Edit the files in `source/`, run `node build.js`, and commit the new `index.html`.
+On Windows use `start index.html` instead of `open`.
 
-## Deploy on Vercel
+The 3D intro loads three.js r128 from cdnjs, and the fonts come from Google Fonts, so the page needs an internet connection for those. If three.js does not load, a flat 2D version of the intro plays instead.
 
-1. Push this repo to GitHub.
-2. On vercel.com choose **Add New, Project** and import the repo.
-3. Leave **Framework Preset** as **Other**, and leave Build Command and Output Directory empty. Click **Deploy**.
+## Files
 
-## Deploy on GitHub Pages
+| File | What is in it |
+| --- | --- |
+| `index.html` | Page structure and the SVG drawings of the avatar (poses, mask, head) |
+| `css/style.css` | All styling, comic effects and animations |
+| `js/app.js` | Page flipping, project slides, avatar behaviour, city backgrounds, sound, and the 2D and 3D intros |
+| `docs/` | Screenshots for this README |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-Open the repo, go to **Settings, Pages**, set the source to **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+## Built with
 
-## Run locally
+HTML, CSS, JavaScript, SVG, Canvas, Web Audio API and three.js. Everything is drawn in code: there are no image or audio files in the site itself.
 
-Double-click `index.html`, or run `python3 -m http.server 8000`. An internet connection is needed because Three.js and the fonts load from CDNs.
+## Limits
 
-## Tech
+- Sound only starts after the first click or key press, because browsers block audio before that.
+- The 3D intro needs WebGL. Very old phones may run it slowly.
+- People who have reduced motion turned on in their system settings get no intro and no animations.
 
-Plain HTML, CSS and JavaScript. [Three.js](https://threejs.org/) r128 for the 3D room, Canvas 2D for the pixel world, Web Audio for all sounds (no audio files). Fonts: Press Start 2P and Ubuntu Mono from Google Fonts.
+## Contact
+
+- LinkedIn: https://www.linkedin.com/in/fuyadislam/
+- GitHub: https://github.com/fuyadislam
