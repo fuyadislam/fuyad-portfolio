@@ -157,6 +157,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
 
 /* ---------- projects ---------- */
 const ic={
+fw:'<svg viewBox="0 0 60 60"><path d="M30 6l20 8v14c0 13-9 22-20 26C19 50 10 41 10 28V14z" fill="#19e3ff" stroke="#0b0a12" stroke-width="3"/><path d="M18 24h24M18 32h24M18 40h24M26 24v8M34 32v8M26 40v6" stroke="#0b0a12" stroke-width="3"/></svg>',
 honey:'<svg viewBox="0 0 60 60"><path d="M14 18h32l4 10-4 26H14L10 28z" fill="#ffe14d" stroke="#0b0a12" stroke-width="3"/><rect x="12" y="10" width="36" height="9" fill="#ff2e88" stroke="#0b0a12" stroke-width="3"/><path d="M24 30l6-4 6 4v8l-6 4-6-4z" fill="none" stroke="#0b0a12" stroke-width="3"/></svg>',
 flood:'<svg viewBox="0 0 60 60"><path d="M8 40c6-6 10-6 16 0s10 6 16 0 10-6 14 0v12H8z" fill="#19e3ff" stroke="#0b0a12" stroke-width="3"/><path d="M30 6l10 16a10 10 0 1 1-20 0z" fill="#ff2e88" stroke="#0b0a12" stroke-width="3"/></svg>',
 log:'<svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" fill="#16132a" stroke="#0b0a12" stroke-width="3"/><path d="M14 18h24M14 26h30M14 34h18M14 42h26" stroke="#19e3ff" stroke-width="3"/><circle cx="42" cy="36" r="9" fill="none" stroke="#ffe14d" stroke-width="4"/></svg>',
@@ -179,10 +180,10 @@ what:'A flood-preparedness AI agent for Bangladesh that answers in Bengali and E
 how:'It reads live 16-day river forecasts for every district and turns them into clear local guidance. Built on the Strands SDK with Amazon Nova 2 Lite on Bedrock, with a 3D map website.',
 n:[['64','districts covered'],['2','languages']],st:['Python','Strands SDK','Amazon Nova','TypeScript','Three.js'],
 l:[['Code','https://github.com/fuyadislam/flood-agent'],['Live site','https://fuyadislam.github.io/flood-agent/'],['Demo video','https://youtu.be/KjZoYMzo4Kk']]},
-{k:'law',t:'AIN (আইন)',w:'Thesis project',tr:['ai','swe'],
-what:'An AI legal assistant that answers questions on Bangladeshi statutory law in Bengali and English.',
-how:'Retrieval-augmented generation built at zero cost: BGE-M3 embeddings, FAISS and BM25 hybrid search, cross-encoder reranking, a free-tier model cascade and Vote@k self-consistency. Benchmarked on Bar Council exam questions.',
-n:[['RAG','hybrid retrieval'],['€0','cost to build']],st:['Python','BGE-M3','FAISS','BM25','Gemini','Groq'],l:[]},
+{k:'fw',t:'nftables Firewall',w:'Network Security group project, TU Dublin',tr:['sec'],
+what:'Our group compared three open-source firewalls (nftables, IPFire and pfSense) against real attacks. I built and tested the nftables firewall.',
+how:'I put an Ubuntu firewall between a Kali attacker and an Apache web server, flooded the server with ApacheBench, then added two nftables rules that rate-limit web traffic to 14 packets a second and count what gets dropped. A normal request still loaded the page.',
+n:[['976 → 3.3','requests per second'],['99.66%','less flood traffic']],st:['nftables','Ubuntu','Kali Linux','ApacheBench','Wireshark'],l:[]},
 {k:'duel',t:'Attack-Defense Agent',w:'Team project, built with a teammate',tr:['ai','sec'],
 what:'Two AI agents face off: one plans an intrusion from recon to data theft, the other writes countermeasures for each stage.',
 how:'I designed the LangGraph architecture, built both agents, connected Llama 3.3 70B through the Groq API and wrote the pytest tests.',
@@ -287,7 +288,7 @@ setInterval(()=>{if(reduce)return;fr++;const t=(performance.now()-t0)/1000;
 const pw=[
 ['sec','p-sec','Security','What my degree is about: reading traffic, finding attackers and keeping evidence.',['Wireshark','Scapy','Nmap','Burp Suite','Linux','nftables','Log analysis','AWS hardening']],
 ['swe','p-swe','Software','Tools people can run: clean CLIs, tests, websites and cloud services.',['Python','JavaScript','TypeScript','Three.js','pytest','unittest','Git','AWS']],
-['ai','p-ai','AI and ML','Agents, retrieval and models that do something useful, not just chat.',['LangGraph','Strands SDK','Amazon Bedrock','RAG','FAISS','Embeddings','MCP','Monte Carlo','Anomaly detection']]
+['ai','p-ai','AI and ML','Agents and models that do something useful, not just chat.',['LangGraph','Strands SDK','Amazon Bedrock','Amazon Nova','Groq','MCP','Monte Carlo','Anomaly detection']]
 ];
 $('pw').innerHTML=pw.map((p,i)=>`<div class="pc ${p[1]} rise" style="--d:${i+1}"><h3>${p[2]}</h3><p class="why">${p[3]}</p><div class="stk">${p[4].map(s=>`<span>${s}</span>`).join('')}</div><div class="seen">Seen in: ${cases.filter(c=>c.tr.includes(p[0])).map(c=>esc(c.t)).join(', ')}</div></div>`).join('');
 $('qs').innerHTML=[
